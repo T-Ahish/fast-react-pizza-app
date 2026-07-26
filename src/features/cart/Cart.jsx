@@ -1,0 +1,40 @@
+import { useDispatch, useSelector } from 'react-redux';
+import Button from '../../ui/Button';
+import LinkButton from '../../ui/LinkButton';
+import CartItem from './CartItem';
+import { clearCart, getCurrentCart } from './cartSlice';
+import { getCurrentUser } from '../user/userSlice';
+import EmptyCart from './EmptyCart';
+
+function Cart() {
+  const userName = useSelector(getCurrentUser);
+  const cart = useSelector(getCurrentCart);
+  const dispatch = useDispatch();
+
+  if (cart.length === 0) return <EmptyCart />;
+
+  return (
+    <div className="px-4 py-3">
+      <LinkButton to="/menu">&larr; Back to menu</LinkButton>
+
+      <h2 className="mt-7 text-xl font-semibold">Your cart, {userName}</h2>
+
+      <ul className="mt-6 divide-y divide-taupe-300 border-b border-taupe-300">
+        {cart.map((item) => (
+          <CartItem item={item} key={item.pizzaId} />
+        ))}
+      </ul>
+
+      <div className="mt-6 space-x-2">
+        <Button to="/order/new" type="primary">
+          Order pizzas
+        </Button>
+        <Button type="secondary" onClick={() => dispatch(clearCart())}>
+          Clear cart
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+export default Cart;
